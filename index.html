@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Licht in het duister</title>
+<meta name="claude:search" content="Een humoristisch bedrijfsrapport in PDF-stijl: papieren pagina's met briefhoofd, een exponentieel stijgende grafiek met grappige gebeurtenissen die uit het bereik schiet, een piekuur-meting, een filmlog en een kopieerbare export van verzonnen 'firewall-regels'. Afgesloten met een stempel en een handtekeningveld. Lijkt op een officieel jaarverslag of een parodie op een kwartaalrapport.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--desk:#0c1116;--paper:#f7f9fa;--ink:#0d151c;--dim:#5b6b76;--rule:#d9e1e6;--c:#0a9fb2;--cg:#33d9e6;--k:#e45a48}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;padding-block:28px 60px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+h1,h2,.mono,.brand,.stamp,td.id{font-family:"Chakra Petch",system-ui,sans-serif}
+.page{max-width:840px;margin:0 auto 28px;background:var(--paper);border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.55);padding:clamp(22px,5vw,56px);position:relative}
+.head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:26px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.04em;line-height:1.1}
+.brand b{font-size:30px;color:var(--c)}
+.brand small{display:block;font-weight:500;letter-spacing:.08em;font-size:11px;color:var(--dim)}
+.ref{font-size:12px;color:var(--dim);text-align:right}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(22px,3.4vw,28px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{font-size:18px;max-width:60ch;margin:0 0 24px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border:1px solid var(--rule);margin-bottom:26px}
+.meta div{padding:10px 12px;border:1px solid var(--rule);font-size:14px}
+.meta span{display:block;font-size:12px;color:var(--dim)}
+.sum{background:#e9f7f9;border-left:4px solid var(--c);padding:14px 16px;margin-bottom:8px}
+.sum p{margin:4px 0}
+.fig{margin:18px 0 6px;position:relative}
+svg{display:block;width:100%}
+#chart{height:min(62vh,460px)}
+.cap{font-size:13px;color:var(--dim);font-style:italic;margin:6px 0 0}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:6px;padding:8px 10px;font-size:13px;max-width:240px;opacity:0;transition:opacity .12s}
+ol.ev{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 22px;font-size:14px}
+ol.ev li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:5px 0;border-bottom:1px dotted var(--rule)}
+ol.ev i{font-style:normal;font-family:"Chakra Petch",sans-serif;font-weight:700;background:var(--ink);color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:12px}
+ol.ev .over i{background:var(--k)}
+ol.ev small{color:var(--dim)}
+.hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end;height:150px;margin-top:14px}
+.hours div{background:var(--c);border-radius:3px 3px 0 0}
+.hours div.pk{background:var(--k)}
+.hl{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;font-size:11px;color:var(--dim);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin-top:16px}
+.box{border:1px solid var(--rule);padding:12px 14px}
+.box .mono{font-size:clamp(17px,2.3vw,21px);font-weight:700;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+.box.hot{border:2px solid var(--k)}
+.box p{margin:4px 0 0;font-size:14px}
+section+section{margin-top:40px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;color:var(--dim);font-weight:600;border-bottom:2px solid var(--ink)}
+td.id{color:var(--c);font-weight:600;white-space:nowrap}
+td:nth-child(2){white-space:nowrap}
+.allow{color:#14803c;font-weight:600}.hold{color:#b26a00;font-weight:700}.deny{color:var(--k);font-weight:700}
+button{font:600 15px "Chakra Petch",sans-serif;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:10px 18px;min-height:44px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:40px;align-items:end}
+.sign div{border-top:1px solid var(--ink);padding-top:6px;font-size:13px;color:var(--dim)}
+.stamp{position:absolute;right:clamp(16px,6vw,60px);bottom:clamp(64px,8vw,84px);transform:rotate(-12deg);border:4px double var(--k);color:var(--k);padding:6px 14px;font-weight:700;font-size:clamp(16px,3vw,22px);letter-spacing:.06em;opacity:.85;text-align:center;line-height:1.15}
+.stamp small{display:block;font-size:11px;letter-spacing:.1em}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:34px;padding-top:10px;font-size:12px;color:var(--dim)}
+@media(max-width:560px){.ref{text-align:left}.hours{height:110px;gap:1px}.hl{gap:1px;font-size:9px}.stamp{position:static;display:inline-block;margin-top:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{@page{size:A4;margin:0}:root{color-scheme:light}html,body{background:#fff!important;padding:0}.page{box-shadow:none;margin:0 auto;max-width:none;border-radius:0;break-after:page;padding:12mm 14mm;zoom:.74}.page:last-child{break-after:auto}.page:first-of-type{zoom:.69}#copy,#copied,.tip{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}ol.ev{font-size:12.5px;gap:0 18px}ol.ev li{padding:2px 0}.fig,.box,tr,li{break-inside:avoid}th,td{padding:5px 8px}.lede{margin-bottom:14px}.meta,.sum{margin-bottom:12px}.fig{margin-top:8px}.stamp{bottom:60px}}
+</style>
+</head>
+<body>
+
+<article class="page">
+  <div class="head">
+    <div class="brand"><b>⛨</b><div>FOKETOL<small>INDUSTRIES · AFDELING R&amp;D GEVOELENS</small></div></div>
+    <div class="ref">Rapport FI-2026-12-31 · Jaareditie<br>Pagina 1 van 3</div>
+  </div>
+  <h1>Licht in het duister</h1>
+  <p class="lede">Officiële meting van de Oli × Daphne-relatie-index, op uitdrukkelijke vraag van de klant, die naar eigen zeggen "al weken in het duister gehouden wordt". Jaareditie, afgesloten op de laatste dag van het boekjaar.</p>
+  <div class="meta">
+    <div><span>Opgesteld door</span>Oli Stark</div>
+    <div><span>Voor</span>Daphne (enige klant)</div>
+    <div><span>Classificatie</span>Strikt persoonlijk</div>
+    <div><span>Leveringstermijn</span>Beloofd op 10/11, geleverd 31/12</div>
+  </div>
+  <div class="sum">
+    <p><b>Samenvatting voor de directie.</b></p>
+    <p>De index gaat omhoog. Sneller dan voorspeld, sneller dan het meetinstrument aankan, en eind november al voorbij de 100% die wij als theoretisch maximum beschouwden.</p>
+    <p>Sinds 29/12 is er bovendien een tweede stakeholder aan boord. Zij vraagt nu al zelf om meer.</p>
+    <p><b>Aanbeveling:</b> niets aan veranderen.</p>
+  </div>
+  <section>
+    <h2>Figuur 1. Relatie-index, september tot oudjaar</h2>
+    <div class="fig">
+      <svg id="chart" role="img" aria-label="Exponentieel stijgende lijn van 1% eind september naar ver boven 300% op oudjaar, met genummerde gebeurtenissen"></svg>
+      <div class="tip" id="tip"></div>
+    </div>
+    <p class="cap">Lijn verlaat het grafiekbereik op 31/12. De y-as voor 2027 is bij de leverancier besteld. Eindwaarde volgens het meetinstrument: "over 9000". Op 03/12 nog als onzin afgedaan, intussen bevestigd.</p>
+    <ol class="ev" id="ev"></ol>
+  </section>
+  <div class="foot"><span>FoketOl Industries · Dit rapport zelfdestrueert niet</span><span>1 / 3</span></div>
+</article>
+
+<article class="page">
+  <div class="head">
+    <div class="brand"><b>⛨</b><div>FOKETOL<small>INDUSTRIES · AFDELING R&amp;D GEVOELENS</small></div></div>
+    <div class="ref">Rapport FI-2026-12-31 · Jaareditie<br>Pagina 2 van 3</div>
+  </div>
+  <section>
+    <h2>Figuur 2. Piekuur: 01:00. Rustigste uur: 06:00</h2>
+    <p>Activiteit per uur van de dag. Uit de meting blijkt dat slapen bij beide partijen een optionele functie is. De dip rond 06:00 wordt toegeschreven aan onderhoud van het systeem, ook wel "eindelijk slapen" genoemd.</p>
+    <div class="hours" id="hours" role="img" aria-label="Staafjes per uur met een piek rond 01:00 en bijna niets rond 06:00"></div>
+    <div class="hl" id="hl"></div>
+  </section>
+  <section>
+    <h2>Figuur 3. Filmlog: Nicholas Sparks-stresstest</h2>
+    <p>Om de stabiliteit van de emotionele firewall te testen, werd het systeem blootgesteld aan geconcentreerd drama.</p>
+    <div class="two">
+      <div class="box"><div class="mono">3</div><p>Nicholas Sparks-films doorstaan</p></div>
+      <div class="box hot"><div class="mono">Safe Haven</div><p>Firewall doorbroken op het einde. Oli gekraakt. Bevestigd door ooggetuige.</p></div>
+      <div class="box"><div class="mono">The Notebook</div><p>Volgens Oli "eigenlijk nog te vroeg". Toch gekeken. Toch genoten.</p></div>
+      <div class="box"><div class="mono">P.S. I Love You</div><p>Afgevinkt. Zakdoeken: in voorraad.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Figuur 4. Stakeholderanalyse</h2>
+    <p>Op 29/12 werd een tweede stakeholder aan het project toegevoegd. Eerste evaluatie, opgemaakt na één avond.</p>
+    <div class="two">
+      <div class="box hot"><div class="mono">Mila</div><p>Junior-stakeholder sinds 29/12. Beoordeling: "echt leuk". Vraagt uit zichzelf om een vervolg.</p></div>
+      <div class="box"><div class="mono">Stress vooraf</div><p>Oli: maximaal. Daphne: nul. "De constante is da gij de persoon zijt die stress heeft."</p></div>
+      <div class="box"><div class="mono">Armband</div><p>Gedragen met voorafgaande goedkeuring van de junior-stakeholder. Geen ogen uitgestoken.</p></div>
+      <div class="box"><div class="mono">Endgame</div><p>Saga samen afgerond. Zakdoeken: zie figuur 3.</p></div>
+    </div>
+  </section>
+  <div class="foot"><span>FoketOl Industries · Dit rapport zelfdestrueert niet</span><span>2 / 3</span></div>
+</article>
+
+<article class="page">
+  <div class="head">
+    <div class="brand"><b>⛨</b><div>FOKETOL<small>INDUSTRIES · AFDELING R&amp;D GEVOELENS</small></div></div>
+    <div class="ref">Rapport FI-2026-12-31 · Jaareditie<br>Pagina 3 van 3</div>
+  </div>
+  <section>
+    <h2>Bijlage A. Export van de firewall rules</h2>
+    <p>Geleverd in tabelvorm en als CSV, want "wie wilt er nu geen data krijgen in pdf of csv vorm".</p>
+    <div class="scroll"><table><thead><tr><th>Regel</th><th>Datum</th><th>Policy</th><th>Actie</th></tr></thead><tbody id="rules"></tbody></table></div>
+    <p><button id="copy" type="button">Kopieer als CSV</button> <span id="copied" style="color:var(--dim);font-size:13px"></span></p>
+  </section>
+  <div class="sign">
+    <div>Voor FoketOl Industries<br><b style="color:var(--ink);font-family:'Chakra Petch'">Oli Stark</b></div>
+    <div>Voor akkoord, de klant<br>&nbsp;</div>
+  </div>
+  <div class="stamp">GOEDGEKEURD<small>FIREWALL BLIJFT OPEN</small></div>
+  <div class="foot"><span>FoketOl Industries · Dit rapport zelfdestrueert niet</span><span>3 / 3</span></div>
+</article>
+
+<script>
+{
+const EV=[
+ ["27/09",1,"Eerste contact","Via Facebook Dating. Onbeveiligd kanaal, maar het werkte."],
+ ["04/10",3,"Migratie naar WhatsApp","Handshake geslaagd. Facebook Dating uitgefaseerd."],
+ ["12/10",5,"Oli Stark","Bijnaam toegekend door de klant: \"vanaf nu noem je Oli Stark\"."],
+ ["01/11",14,"Date 1","Eerste kus. Systeem gaat live."],
+ ["10/11",22,"Grafiek beloofd","Leveringstermijn: 51 dagen. Klant ontevreden."],
+ ["21/11",62,"I love you","Eerste keer. In persoon."],
+ ["03/12",118,"Over 9000","Instrument meldt onzin. Genegeerd."],
+ ["10/12",145,"Officieel","Zij knielt. Hij heeft geen poker-face."],
+ ["12/12",156,"Jinx","Allebei tegelijk \"opgefoket\" getypt. Telepathie-module ontdekt."],
+ ["19/12",172,"SchattebOli thuis?","Verstuurd op de seconde dat hij binnenkomt. \"k voelde t zo precies\""],
+ ["21/12",182,"Pantoffels","\"Neem ze mee?\" \"Tuurlijk niet.\" Staan nu permanent bij haar."],
+ ["23/12",196,"I love you 3000","Coolste sleutelhanger ooit. Klant: \"amai uw liefde is te koop.\""],
+ ["24/12",206,"Neus-sensor","\"Ge ga ziek worden over 2-3 dagen, k ruik t.\" Twee dagen later: verkouden."],
+ ["26/12",218,"Porren op afstand","Fase 1 bereikt: hij voelt de por al. \"I see a path.\""],
+ ["27/12",230,"Safe Haven","Dubbele filmavond. Oli gekraakt."],
+ ["28/12",242,"Part of your world","Klant vraagt zelf om de junior-stakeholder te ontmoeten. Meteen daarna: \"melige Disney effe\"."],
+ ["29/12",280,"Stakeholder 2 ontmoet","Kennismaking met Mila. Armband aan, vooraf goedgekeurd. Endgame samen gekeken."],
+ ["30/12",304,"Mila vraagt om meer","Uit zichzelf: wanneer doen we nog eens iets met Daphne?"],
+ ["31/12",340,"Grafiek geleverd","Op de laatste dag van het jaar. Achteraf: het instrument had op 03/12 gelijk."]
+];
+const RULES=[
+ ["R-003","2026-10-04","Migratie Facebook Dating naar WhatsApp","ALLOW"],
+ ["R-005","2026-11-01","Eerste kus","ALLOW"],
+ ["R-011","2026-10-12","Bijnaam \"Oli Stark\"","ALLOW"],
+ ["R-012","2026-11-21","\"I love you\" in persoon","ALLOW"],
+ ["R-013","2026-12-10","Knielen zonder voorafgaande waarschuwing","ALLOW (poker-face niet gevonden)"],
+ ["R-014","doorlopend","Slapen vóór 02:00","DENY (zie figuur 2)"],
+ ["R-015","2026-12-10","Status: officieel","ALLOW"],
+ ["R-017","2026-12-12","Tegelijk hetzelfde typen","ALLOW (bron onbekend)"],
+ ["R-018","2026-12-19","Weten wanneer hij thuiskomt zonder bericht","ALLOW (methode: \"kvoelde t\")"],
+ ["R-019","2026-12-21","Pantoffels permanent bij Daphne","ALLOW"],
+ ["R-020","2026-12-24","Ziekte ruiken 2 à 3 dagen op voorhand","ALLOW (accuraat bevonden)"],
+ ["R-021","2026-12-24","Pesten","ALLOW (enkel favoriet slachtoffer)"],
+ ["R-022","2026-12-26","Porren op afstand, poort 3000","ALLOW (kan terugschroeven)"],
+ ["R-023","2026-12-26","Thirsty Thursday op een dinsdag","DENY (bron van valling)"],
+ ["R-024","2026-12-26","Verborgen GIF-voorraad","ONDER ONDERZOEK (klant ontkent)"],
+ ["R-026","2026-12-27","Haar pas missen na \"de eerste 2 minuten\"","DENY (begon na 1 minuut)"],
+ ["R-027","2026-12-27","Schoonmama sturen over croissants","DENY (voor uw lieve vrede)"],
+ ["R-028","2026-12-28","Daphne in het duister houden","DENY"],
+ ["R-029","2026-12-28","Films kijken met enkel het arc reactor-lampje aan","ALLOW (op vraag van Mila)"],
+ ["R-030","2026-12-28","Zich inhouden \"om hem gerust te laten\"","DENY (hij hoort u graag, ook in Mila-weekends)"],
+ ["R-031","2026-12-29","Froufrou knippen om 02:00 voor de bf","ALLOW (als da geen liefde is)"],
+ ["R-032","2026-12-29","Clipboard verloopt na 15 minuten","ONDER ONDERZOEK (volgens interwebs 20)"],
+ ["R-033","2026-12-29","Titel \"besluiteloze vent\"","ALLOW (tijdelijk, beslissing genomen om 02:10)"],
+ ["R-034","2026-12-29","Marvel-armband in bijzijn van Mila","ALLOW (vooraf goedgekeurd)"],
+ ["R-035","2026-12-30","Uitstappen met ons 3","ALLOW (aangevraagd door Mila)"],
+ ["R-036","2026-12-31","Ziek worden op oudjaar","DENY (neus-sensor staat op wacht)"],
+ ["R-037","2026-12-31","Ons liedje","IN BEHANDELING (levering: in één keer, er boenk op)"]
+];
+const HOURS=[3117,4723,4408,1778,507,220,2,7,40,166,355,1160,1789,1556,1748,725,832,885,1775,998,930,673,796,2024];
+const $=id=>document.getElementById(id);
+const pos=d=>{const [dd,mm]=d.split('/').map(Number);return (mm-10)*31+dd};
+const T0=pos("24/09"),T1=pos("31/12")+3;
+const svg=$('chart'),tip=$('tip'),fig=svg.parentElement;
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight,pl=46,pr=14,pt=30,pb=28,iw=W-pl-pr,ih=H-pt-pb,MAX=350;
+ const x=d=>pl+(pos(d)-T0)/(T1-T0)*iw,y=v=>pt+ih-Math.min(v,MAX+12)/MAX*ih;
+ let s='<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a9fb2" stop-opacity=".28"/><stop offset="1" stop-color="#0a9fb2" stop-opacity="0"/></linearGradient><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e45a48"/></marker></defs>';
+ for(let v=0;v<=MAX;v+=50){s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${v===100?'#0d151c':'#d9e1e6'}" ${v===100?'stroke-dasharray="5 4"':''}/><text x="${pl-6}" y="${y(v)+4}" font-size="11" fill="#5b6b76" text-anchor="end">${v}%</text>`}
+ s+=`<text x="${pl+6}" y="${y(100)-6}" font-size="11" fill="#0d151c">theoretisch maximum (achterhaald eind november)</text>`;
+ ["01/10","01/11","01/12"].forEach((d,i)=>s+=`<text x="${x(d)}" y="${H-8}" font-size="11" fill="#5b6b76">${['okt','nov','dec'][i]}</text>`);
+ const P=EV.map(e=>[x(e[0]),y(e[1])]);
+ let path=`M${P[0][0]} ${P[0][1]}`;
+ for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],cx=(a[0]+b[0])/2;path+=` C${cx} ${a[1]} ${cx} ${b[1]} ${b[0]} ${b[1]}`}
+ const last=P[P.length-1],ex=last[0]+2,ey=pt-18;
+ s+=`<path d="${path} L${last[0]} ${pt+ih} L${P[0][0]} ${pt+ih}Z" fill="url(#g)"/>`;
+ s+=`<path d="${path}" fill="none" stroke="#0a9fb2" stroke-width="3" stroke-linecap="round"/>`;
+ s+=`<path d="M${last[0]} ${last[1]-10} L${ex} ${ey}" fill="none" stroke="#e45a48" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#ar)"/>`;
+ s+=`<text x="${ex-10}" y="${ey+4}" font-size="12" font-weight="700" fill="#e45a48" text-anchor="end" font-family="Chakra Petch">BUITEN BEREIK</text>`;
+ EV.forEach((e,i)=>{const [px,py]=P[i],over=e[1]>100;s+=`<g class="pt" data-i="${i}" style="cursor:pointer"><circle cx="${px}" cy="${py}" r="14" fill="transparent"/><circle cx="${px}" cy="${py}" r="9" fill="${over?'#e45a48':'#0d151c'}" stroke="#f7f9fa" stroke-width="2"/><text x="${px}" y="${py+3.5}" font-size="9.5" fill="#fff" text-anchor="middle" font-family="Chakra Petch" font-weight="700" pointer-events="none">${i+1}</text></g>`});
+ svg.innerHTML=s;
+}
+svg.addEventListener('pointermove',e=>{const g=e.target.closest('.pt');if(!g){tip.style.opacity=0;return}const v=EV[g.dataset.i],r=fig.getBoundingClientRect();tip.innerHTML=`<b>${v[0]} · ${v[2]}</b><br>${v[3]}<br><span style="color:#33d9e6">Index: ${v[1]}%</span>`;let l=e.clientX-r.left+12;if(l>r.width-250)l=e.clientX-r.left-250;tip.style.left=Math.max(0,l)+'px';tip.style.top=(e.clientY-r.top+12)+'px';tip.style.opacity=1});
+svg.addEventListener('pointerleave',()=>tip.style.opacity=0);
+const ro=new ResizeObserver(draw);ro.observe(svg);
+$('ev').innerHTML=EV.map((e,i)=>`<li class="${e[1]>100?'over':''}"><i>${i+1}</i><span><b>${e[2]}</b> <small>${e[0]} · ${e[1]}%</small><br>${e[3]}</span></li>`).join('');
+const hm=Math.max(...HOURS);
+$('hours').innerHTML=HOURS.map((v,i)=>`<div class="${i===1?'pk':''}" style="height:${Math.max(2,v/hm*100)}%" title="${i}:00"></div>`).join('');
+$('hl').innerHTML=HOURS.map((_,i)=>`<span>${i%3?'':i}</span>`).join('');
+$('rules').innerHTML=RULES.map(r=>`<tr><td class="id">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="${r[3].startsWith('DENY')?'deny':r[3].startsWith('ALLOW')?'allow':'hold'}">${r[3]}</td></tr>`).join('');
+const csv='regel,datum,policy,actie\n'+RULES.map(r=>r.map(c=>'"'+c.replace(/"/g,'""')+'"').join(',')).join('\n');
+$('copy').addEventListener('click',()=>{navigator.clipboard.writeText(csv).then(()=>$('copied').textContent='Gekopieerd. Licht staat aan.').catch(()=>$('copied').textContent='Dit toestel weigert kopiëren. De tabel hierboven telt ook.')});
+}
+</script>
+</body>
+</html>

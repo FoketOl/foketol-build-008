@@ -29,7 +29,7 @@ h2{font-size:clamp(22px,3.4vw,28px);line-height:1.15;margin:0 0 8px;text-wrap:ba
 .sum p{margin:4px 0}
 .fig{margin:18px 0 6px;position:relative}
 svg{display:block;width:100%}
-#chart{height:min(62vh,460px)}
+#chart{display:block;width:100%;height:auto}
 .cap{font-size:13px;color:var(--dim);font-style:italic;margin:6px 0 0}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:6px;padding:8px 10px;font-size:13px;max-width:240px;opacity:0;transition:opacity .12s}
 ol.ev{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 22px;font-size:14px}
@@ -63,7 +63,7 @@ button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:34px;padding-top:10px;font-size:12px;color:var(--dim)}
 @media(max-width:560px){.ref{text-align:left}.hours{height:110px;gap:1px}.hl{gap:1px;font-size:9px}.stamp{position:static;display:inline-block;margin-top:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{@page{size:A4;margin:0}:root{color-scheme:light}html,body{background:#fff!important;padding:0}.page{box-shadow:none;margin:0 auto;max-width:none;border-radius:0;break-after:page;padding:12mm 14mm;zoom:.74}.page:last-child{break-after:auto}.page:first-of-type{zoom:.69}#copy,#copied,.tip{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}ol.ev{font-size:12.5px;gap:0 18px}ol.ev li{padding:2px 0}.fig,.box,tr,li{break-inside:avoid}th,td{padding:5px 8px}.lede{margin-bottom:14px}.meta,.sum{margin-bottom:12px}.fig{margin-top:8px}.stamp{bottom:60px}}
+@media print{@page{size:A4;margin:0}:root{color-scheme:light}html,body{background:#fff!important;padding:0}.page{box-shadow:none;margin:0 auto;max-width:none;border-radius:0;break-after:page;padding:12mm 14mm;zoom:.74}.page:last-child{break-after:auto}.page:first-of-type{zoom:.66}#copy,#copied,.tip{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}ol.ev{font-size:12.5px;gap:0 18px}ol.ev li{padding:2px 0}.fig,.box,tr,li{break-inside:avoid}th,td{padding:5px 8px}.lede{margin-bottom:14px}.meta,.sum{margin-bottom:12px}.fig{margin-top:8px}.stamp{bottom:60px}}
 </style>
 </head>
 <body>
@@ -210,12 +210,13 @@ const pos=d=>{const [dd,mm]=d.split('/').map(Number);return (mm-10)*31+dd};
 const T0=pos("24/09"),T1=pos("31/12")+3;
 const svg=$('chart'),tip=$('tip'),fig=svg.parentElement;
 function draw(){
- const W=svg.clientWidth,H=svg.clientHeight,pl=46,pr=14,pt=30,pb=28,iw=W-pl-pr,ih=H-pt-pb,MAX=350;
- const x=d=>pl+(pos(d)-T0)/(T1-T0)*iw,y=v=>pt+ih-Math.min(v,MAX+12)/MAX*ih;
+ const W=Math.max(svg.clientWidth||900,matchMedia("print").matches?820:480),H=Math.round(Math.min(460,Math.max(340,W*.46))),pl=46,pr=14,pt=30,pb=28,iw=W-pl-pr,ih=H-pt-pb,MAX=350;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+ const TD=pos("01/12"),SPLIT=.5,x=d=>{const p=pos(d);return pl+(p<TD?(p-T0)/(TD-T0)*SPLIT:SPLIT+(p-TD)/(T1-TD)*(1-SPLIT))*iw},y=v=>pt+ih-Math.min(v,MAX+12)/MAX*ih;
  let s='<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a9fb2" stop-opacity=".28"/><stop offset="1" stop-color="#0a9fb2" stop-opacity="0"/></linearGradient><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e45a48"/></marker></defs>';
  for(let v=0;v<=MAX;v+=50){s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${v===100?'#0d151c':'#d9e1e6'}" ${v===100?'stroke-dasharray="5 4"':''}/><text x="${pl-6}" y="${y(v)+4}" font-size="11" fill="#5b6b76" text-anchor="end">${v}%</text>`}
  s+=`<text x="${pl+6}" y="${y(100)-6}" font-size="11" fill="#0d151c">theoretisch maximum (achterhaald eind november)</text>`;
- ["01/10","01/11","01/12"].forEach((d,i)=>s+=`<text x="${x(d)}" y="${H-8}" font-size="11" fill="#5b6b76">${['okt','nov','dec'][i]}</text>`);
+ ["01/10","01/11","01/12"].forEach((d,i)=>s+=`<text x="${x(d)}" y="${H-8}" font-size="11" fill="#5b6b76">${['okt','nov','dec (ingezoomd)'][i]}</text>`);
  const P=EV.map(e=>[x(e[0]),y(e[1])]);
  let path=`M${P[0][0]} ${P[0][1]}`;
  for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],cx=(a[0]+b[0])/2;path+=` C${cx} ${a[1]} ${cx} ${b[1]} ${b[0]} ${b[1]}`}
@@ -229,7 +230,7 @@ function draw(){
 }
 svg.addEventListener('pointermove',e=>{const g=e.target.closest('.pt');if(!g){tip.style.opacity=0;return}const v=EV[g.dataset.i],r=fig.getBoundingClientRect();tip.innerHTML=`<b>${v[0]} · ${v[2]}</b><br>${v[3]}<br><span style="color:#33d9e6">Index: ${v[1]}%</span>`;let l=e.clientX-r.left+12;if(l>r.width-250)l=e.clientX-r.left-250;tip.style.left=Math.max(0,l)+'px';tip.style.top=(e.clientY-r.top+12)+'px';tip.style.opacity=1});
 svg.addEventListener('pointerleave',()=>tip.style.opacity=0);
-const ro=new ResizeObserver(draw);ro.observe(svg);
+let lw=0;const ro=new ResizeObserver(()=>{const w=svg.clientWidth;if(Math.abs(w-lw)>2){lw=w;draw()}});ro.observe(svg);draw();
 $('ev').innerHTML=EV.map((e,i)=>`<li class="${e[1]>100?'over':''}"><i>${i+1}</i><span><b>${e[2]}</b> <small>${e[0]} · ${e[1]}%</small><br>${e[3]}</span></li>`).join('');
 const hm=Math.max(...HOURS);
 $('hours').innerHTML=HOURS.map((v,i)=>`<div class="${i===1?'pk':''}" style="height:${Math.max(2,v/hm*100)}%" title="${i}:00"></div>`).join('');
